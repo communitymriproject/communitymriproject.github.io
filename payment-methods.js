@@ -1,10 +1,11 @@
 // Shared by donate.html and shop.html.
 // To turn on an online payment option, paste its link (https://...) or handle below.
 // Options left blank show as "Coming soon" placeholders on both pages.
+// Card: preorderUrl is used on shop.html, donateUrl (pay-what-you-want link) on donate.html.
 var PAYMENT_METHODS = [
-  { name: 'Credit or debit card', url: '', cta: 'by card',
+  { name: 'Credit or debit card', url: '', preorderUrl: 'https://buy.stripe.com/4gM3cv0BU4zK8BP9Pz3Ru00', donateUrl: 'https://buy.stripe.com/5kQaEXbgy1ny7xLd1L3Ru01', cta: 'by card',
     text: ' securely online with a credit or debit card.' },
-  { name: 'PayPal', url: '', cta: 'with PayPal',
+  { name: 'PayPal', url: 'https://www.paypal.com/qrcodes/p2pqrc/P659KUX4FLMZS', cta: 'with PayPal',
     text: ' with your PayPal balance, bank account, or card.' },
   { name: 'Venmo', url: '', handle: '', cta: 'with Venmo',
     text: ' on Venmo.' },
@@ -19,6 +20,8 @@ var PAYMENT_METHODS = [
   if (!host) return;
   var verb = host.getAttribute('data-verb') || 'Give';
   PAYMENT_METHODS.forEach(function (m) {
+    var pageUrl = verb === 'Pay' ? m.preorderUrl : m.donateUrl;
+    if (pageUrl !== undefined) m = Object.assign({}, m, { url: pageUrl });
     var hasLink = typeof m.url === 'string' && m.url.indexOf('https://') === 0;
     var hasHandle = typeof m.handle === 'string' && m.handle.trim() !== '';
     var live = hasLink || (m.name === 'Zelle' && hasHandle);
